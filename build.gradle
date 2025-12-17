@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.intellij' version '1.16.1'
+}
+
+group 'com.imageEditor'
+version '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 暂时注释掉有问题的依赖，核心功能不需要这些
+    // implementation 'org.apache.batik:batik-transcoder:1.17'
+    // implementation 'org.apache.batik:batik-codec:1.17'
+    // implementation 'com.twelvemonkeys.imageio:imageio-jpeg:3.10.1'
+    // implementation 'com.twelvemonkeys.imageio:imageio-webp:3.10.1'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+intellij {
+    version = '2023.1'
+    type = 'IC'  // 使用 'IC' (IntelliJ Community) 或 'AI' (Android Studio)
+    plugins = []
+    updateSinceUntilBuild = false  // 不自动限制版本范围
+}
+
+// 如果你想专门针对 Android Studio，可以取消下面的注释
+// intellij {
+//     version = '2023.1.1.26'
+//     type = 'AI'  // Android Studio
+//     plugins = []
+//     updateSinceUntilBuild = false
+// }
+
+patchPluginXml {
+    sinceBuild = '231'
+    // 不设置 untilBuild，支持所有未来版本
+    // untilBuild = '253.*'
+    changeNotes = """
+      <h3>1.0.0</h3>
+      <ul>
+        <li>Image viewer and editor</li>
+        <li>Crop, rotate, resize, flip</li>
+        <li>Filters and adjustments</li>
+        <li>Drawing tools</li>
+        <li>Format conversion</li>
+        <li>Developer tools (icon generator, color picker)</li>
+      </ul>
+      """
+}
+
+tasks.withType(JavaCompile) {
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+    options.encoding = 'UTF-8'
+}

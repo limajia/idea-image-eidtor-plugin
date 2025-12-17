@@ -1,0 +1,74 @@
+<idea-plugin>
+    <id>com.imageEditor.plugin</id>
+    <name>Image Editor Pro</name>
+    <vendor email="support@imageeditor.com" url="https://www.imageeditor.com">Image Editor Pro</vendor>
+
+    <description><![CDATA[
+    <h2>Professional Image Editor for IntelliJ IDEA</h2>
+    <p>A powerful image editing plugin designed for developers.</p>
+    
+    <h3>Features:</h3>
+    <ul>
+      <li><b>Image Viewer:</b> View PNG, JPG, GIF, SVG, WebP with zoom and pan</li>
+      <li><b>Basic Editing:</b> Crop, rotate, flip, resize images</li>
+      <li><b>Filters:</b> Brightness, contrast, saturation, blur, sharpen</li>
+      <li><b>Drawing Tools:</b> Brush, text, shapes, arrows</li>
+      <li><b>Format Conversion:</b> Convert between formats, optimize images</li>
+      <li><b>Developer Tools:</b> Icon generator, color picker, Base64 converter</li>
+      <li><b>Batch Processing:</b> Process multiple images at once</li>
+    </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- File Editor -->
+        <fileEditorProvider implementation="com.imageEditor.editor.ImageEditorProvider"/>
+        
+        <!-- Tool Window -->
+        <toolWindow id="Image Editor" 
+                    anchor="right" 
+                    factoryClass="com.imageEditor.toolWindow.ImageEditorToolWindowFactory"
+                    icon="/icons/imageEditor.png"/>
+        
+        <!-- Project View Popup -->
+        <projectViewPopupAction id="ImageEditor.Convert" 
+                                class="com.imageEditor.actions.ConvertImageAction"
+                                text="Convert Image Format"
+                                description="Convert image to another format"/>
+        
+        <projectViewPopupAction id="ImageEditor.Optimize" 
+                                class="com.imageEditor.actions.OptimizeImageAction"
+                                text="Optimize Image"
+                                description="Optimize image size"/>
+        
+        <projectViewPopupAction id="ImageEditor.GenerateIcons" 
+                                class="com.imageEditor.actions.GenerateIconsAction"
+                                text="Generate App Icons"
+                                description="Generate Android/iOS icons"/>
+    </extensions>
+
+    <actions>
+        <group id="ImageEditor.MainMenu" text="Image Editor" description="Image Editor Actions">
+            <add-to-group group-id="MainMenu" anchor="after" relative-to-action="ToolsMenu"/>
+            
+            <action id="ImageEditor.OpenEditor" 
+                    class="com.imageEditor.actions.OpenEditorAction"
+                    text="Open Image Editor"
+                    description="Open image in editor"
+                    icon="/icons/imageEditor.png">
+                <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt I"/>
+            </action>
+            
+            <action id="ImageEditor.ColorPicker" 
+                    class="com.imageEditor.actions.ColorPickerAction"
+                    text="Color Picker"
+                    description="Pick color from image"/>
+            
+            <action id="ImageEditor.Base64Convert" 
+                    class="com.imageEditor.actions.Base64ConverterAction"
+                    text="Base64 Converter"
+                    description="Convert image to/from Base64"/>
+        </group>
+    </actions>
+</idea-plugin>
